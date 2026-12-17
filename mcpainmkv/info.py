@@ -261,8 +261,7 @@ class VideoTrackInfo:
         if self.twoPass:
             yield "2pass", self.twoPass
         yield "vapoursynth", vapoursynth
-        if self.mkvmergeOpts != []:
-            yield "mkvmergeOpts", self.mkvmergeOpts
+        yield "mkvmergeOpts", self.mkvmergeOpts
 
 
 @dataclass
