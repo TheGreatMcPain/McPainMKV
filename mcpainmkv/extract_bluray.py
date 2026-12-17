@@ -133,10 +133,10 @@ class extractBluray:
         print("Length:", title["length"])
         counter = 0
         for stream in title["streams"]:
-            print("", counter, end=" ")
-            if stream["type"] == "subtitles":
+            if "forced" in stream["information"].lower():
                 counter -= 1
-            for key in stream.keys():
+            print("", counter, end=" ")
+            for key in stream:
                 print(stream[key], end=" ")
             print()
 
