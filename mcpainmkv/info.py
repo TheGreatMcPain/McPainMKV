@@ -151,7 +151,7 @@ class AudioTrackInfo(TrackInfo):
         self,
         trackName: str,
         downmixCenter: float = 2.0,
-        downmixLFE: float = 0.0,
+        downmixLFE: float = 0.707,
         downmixSurrounds: float = 0.707,
         ffFilter: str = "",
     ) -> Self:
@@ -521,20 +521,20 @@ class Info:
                     )
                     self.audioInfo.append(
                         template.nightmodeTemplate(
-                            "Stereo 'dynaudnorm-nondefault,downmix-nolfe'",
+                            "Stereo Nightmode",
                             downmixCenter=2.0,
-                            downmixLFE=0.0,
+                            downmixLFE=0.707,
                             downmixSurrounds=0.707,
                             ffFilter="dynaudnorm=compress=27.0:gausssize=53",
                         )
                     )
                     self.audioInfo.append(
                         template.nightmodeTemplate(
-                            "Stereo 'dynaudnorm,downmix-nolfe'",
+                            "Stereo Nightmode 'no LFE'",
                             downmixCenter=2.0,
                             downmixLFE=0.0,
                             downmixSurrounds=0.707,
-                            ffFilter="dynaudnorm",
+                            ffFilter="dynaudnorm=compress=27.0:gausssize=53",
                         )
                     )
         for i in range(len(ffprobeInfo["streams"])):
