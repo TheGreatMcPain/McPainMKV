@@ -70,7 +70,7 @@ class videoInfo:
             )
         )
 
-        # Go through each video stream and check for HDR metadata.
+        # Go through the first video stream and check for HDR metadata.
         for stream in self.ffprobeInfo["streams"]:
             if stream["codec_type"] == "video":
                 if not self.ColorMatrix and "color_space" in stream:
@@ -117,6 +117,8 @@ class videoInfo:
                 self.X265HDR10CLLString = self.__getX265CLLString()
                 if self.HDR10MasterDisplayData:
                     self.HDR10 = True
+
+                break
 
     def __dolbyVisionHEVC(self, outFile: str, remove: bool):
         if not shutil.which(self.DoviTool):
